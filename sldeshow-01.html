@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide Show 1</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #111; color: #eee; }
+    .slideshow { max-width: 900px; margin: 2rem auto; text-align: center; }
+    .slide-img { width: 100%; max-height: 520px; object-fit: contain; border: 3px solid #444; border-radius: 8px; background: #000; }
+    .controls { margin-top: 0.7rem; display: flex; justify-content: center; gap: 0.6rem; }
+    .controls button { padding: 0.5rem 0.9rem; font-size: 1rem; border: none; border-radius: 4px; background: #333; color: #fff; cursor: pointer; }
+    .controls button:hover { background: #555; }
+    .status { margin-top: 0.6rem; font-size: 0.95rem; color: #bbb; }
+  </style>
+</head>
+<body>
+  <div class="slideshow">
+    <h1>Thumbnails-1 Image Slideshow</h1>
+    <p>Note: this page is in the same folder as the images, so the src is relative to this file.</p>
+    <img id="slideImage" class="slide-img" src="beach-tomato-1.jpg" alt="Slideshow image">
+    <div class="controls">
+      <button id="prevBtn">◀ Previous</button>
+      <button id="playPauseBtn">Pause</button>
+      <button id="nextBtn">Next ▶</button>
+    </div>
+    <div class="status" id="slideStatus">1 / 17</div>
+  </div>
+
+  <script>
+    const images = [
+      'beach-tomato-1.jpg',
+      'bluebottle-1.jpg',
+      'boys-and-dogs.jpg',
+      'city-life-1.jpg',
+      'doberman-1.jpg',
+      'dune-flowers-1.jpg',
+      'fish-skeleton.jpg',
+      'lighthouse.jpg',
+      'noosa-sky-bw.jpg',
+      'Osprey-tree.jpg',
+      'pelican-1.jpg',
+      'sienna-bw-beach.jpg',
+      'surfboaeds.jpg',
+      'surfers-1.jpg',
+      'two-beetles.jpg',
+      'wasp-glass.jpg'
+    ];
+
+    let currentIndex = 0;
+    let intervalId = null;
+    const intervalMs = 2800;
+
+    const slideImage = document.getElementById('slideImage');
+    const slideStatus = document.getElementById('slideStatus');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+
+    function updateSlide() {
+      slideImage.src = images[currentIndex];
+      slideImage.alt = `Slide ${currentIndex + 1}`;
+      slideStatus.textContent = `${currentIndex + 1} / ${images.length}`;
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      updateSlide();
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % images.length;
+      updateSlide();
+    }
+
+    function startAutoPlay() {
+      if (intervalId) return;
+      intervalId = setInterval(nextSlide, intervalMs);
+      playPauseBtn.textContent = 'Pause';
+    }
+
+    function stopAutoPlay() {
+      clearInterval(intervalId);
+      intervalId = null;
+      playPauseBtn.textContent = 'Play';
+    }
+
+    prevBtn.addEventListener('click', () => { prevSlide(); stopAutoPlay(); });
+    nextBtn.addEventListener('click', () => { nextSlide(); stopAutoPlay(); });
+    playPauseBtn.addEventListener('click', () => {
+      if (intervalId) stopAutoPlay(); else startAutoPlay();
+    });
+
+    updateSlide();
+    startAutoPlay();
+  </script>
+</body>
+</html>

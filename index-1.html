@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html>
+
+
+<head>
+  <title>Raviez Photography</title>
+
+  <style>
+
+    .grid{
+
+      display: 
+      grid;
+      grid-template-columns: 340px 340px 340px 340px 340px;
+      grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+      row-gap: 25px;
+      padding-left: 80px;
+      padding-top: 10px;
+      place-items: center;
+      
+    }
+
+
+    .thumbnail{
+      width: 300px;
+      
+    }
+
+
+.search-container{
+padding-left: 860px;
+
+}
+ .search-bar{
+  display: block;
+  
+  
+ }
+
+ .photo-name{
+  
+ 
+}
+
+
+
+ .photo-info{
+  width: 200px;
+  
+ }
+
+ .no-photo-info{
+  width: 200px;
+  color:white;
+  
+ }
+
+ .photo-copyright{
+  color:darkolivegreen;
+
+  
+ 
+
+  
+  }
+
+ .photo-text-container{
+  border-style: solid; border-width: 3px; border-color: red; border-radius: 10px;
+  width: 300px;
+  display: inline-block;
+  vertical-align: top;
+  margin-left: 20px;
+  margin-top: 10px;
+ }
+
+ 
+
+.logo{
+  width: 50px;
+  padding-top: 6px;
+}
+
+
+.logo-photoinfo-container{
+  display: inline-flex;
+  margin-left: 5px;
+  }
+
+.logo-container{
+  display: inline-block;
+  height: 50px;
+}
+
+ 
+.text-container{
+  display: inline-block;
+  margin-left: 10px;
+  }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 110px 0;
+  }
+
+  .previous-container,
+  .next-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-style: solid;
+    border-width: 3px;
+    border-color: teal;
+    border-radius: 8px;
+    height: 30px;
+    width: 300px;
+  }
+
+  .previous {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: light;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: lightgray;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+   .previous:hover,
+  .next:hover {
+    background-color: rgba(255, 182, 193, 0.3);
+  }
+
+  .menu-bar {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 10px 80px;
+    background: #f8f8f8;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+
+  .menu-item {
+    position: relative;
+    width: 340px;
+    border-style: solid; border-color: teal; border-width: 2px; border-radius: 8px;
+  
+  }
+
+  .menu-item button {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    padding: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+      background-color: rgba(255, 182, 193, 0.3);
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 0 0 6px 6px;
+    z-index: 300;
+  }
+
+  .menu-item:hover .dropdown-content {
+    display: block;
+  }
+
+  .dropdown-item {
+    display: block;
+    padding: 8px 12px;
+    color: #333;
+    text-decoration: none;
+    background-color: bisque;
+    border-bottom: 1px solid black;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(255, 182, 193, 0.15);
+  }
+
+  .thumbnail:hover {
+    opacity: 0.7;
+  }
+
+
+  
+
+
+
+  </style>
+  
+</head>
+
+
+<body>
+
+     
+
+<div class="menu-bar">
+  <div class="menu-item">
+    <button>Menu 1</button>
+    <div class="dropdown-content">
+      <a class="dropdown-item" href="#">Ladder 1</a>
+      <a class="dropdown-item" href="#">Ladder 2</a>
+      <a class="dropdown-item" href="#">Ladder 3</a>
+      <a class="dropdown-item" href="#">Ladder 4</a>
+      <a class="dropdown-item" href="#">Ladder 5</a>
+    </div>
+  </div>
+  <div class="menu-item">
+    <button>Menu 2</button>
+    <div class="dropdown-content">
+      <a class="dropdown-item" href="#">Ladder 1</a>
+      <a class="dropdown-item" href="#">Ladder 2</a>
+      <a class="dropdown-item" href="#">Ladder 3</a>
+      <a class="dropdown-item" href="#">Ladder 4</a>
+      <a class="dropdown-item" href="#">Ladder 5</a>
+    </div>
+  </div>
+  <div class="menu-item">
+    <button>Menu 3</button>
+    <div class="dropdown-content">
+      <a class="dropdown-item" href="#">Ladder 1</a>
+      <a class="dropdown-item" href="#">Ladder 2</a>
+      <a class="dropdown-item" href="#">Ladder 3</a>
+      <a class="dropdown-item" href="#">Ladder 4</a>
+      <a class="dropdown-item" href="#">Ladder 5</a>
+    </div>
+  </div>
+  <div class="menu-item">
+    <button>Menu 4</button>
+    <div class="dropdown-content">
+      <a class="dropdown-item" href="#">Ladder 1</a>
+      <a class="dropdown-item" href="#">Ladder 2</a>
+      <a class="dropdown-item" href="#">Ladder 3</a>
+      <a class="dropdown-item" href="#">Ladder 4</a>
+      <a class="dropdown-item" href="#">Ladder 5</a>
+    </div>
+  </div>
+  <div class="menu-item">
+    <button>Menu 5</button>
+    <div class="dropdown-content">
+      <a class="dropdown-item" href="#">Ladder 1</a>
+      <a class="dropdown-item" href="#">Ladder 2</a>
+      <a class="dropdown-item" href="#">Ladder 3</a>
+      <a class="dropdown-item" href="#">Ladder 4</a>
+      <a class="dropdown-item" href="#">Ladder 5</a>
+    </div>
+  </div>
+</div>
+
+<div class="search-container">
+   <input class="search-bar" type="text" placeholder="search">
+</div>
+ 
+<div class="nav-row">
+  
+  <div class="previous-container">
+    <button class="previous">Previous</button>
+  </div>
+
+
+  <div class="next-container">
+    <a class="next" href="../pages-2/index-2.html">Next</a>
+  </div>
+</div>
+
+  <div class="grid">
+
+   
+  <div class="photo-text-container">
+<div>
+ 
+
+ <a href="image-page-01.html"> <img class="thumbnail" src="thumbnails-1/lighthouse.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Lighthouse at Byron Bay</strong></p>
+            <p class="photo-info">Most easterly point australian mainland </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+<div class="photo-text-container">
+<div>
+ <a href="Image-page-02.html"> <img class="thumbnail" src="thumbnails-1/beach-tomato-1.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Beach Tomato</strong></p>
+            <p class="photo-info">50 mile beach, Noosa </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+<div class="photo-text-container">
+<div>
+  <a href="Image-page-03.html"> <img class="thumbnail" src="thumbnails-1/two-beetles.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Two Beetles</strong></p>
+            <p class="no-photo-info">xxxxxxxxxxxxxxxxxxxxxxx </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+<div class="photo-text-container">
+<div>
+   <a href="Image-page-04.html"> <img class="thumbnail" src="Thumbnails-1/bluebottle-1.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Bluebottle</strong></p>
+            <p class="no-photo-info">xxxxxxxxxxxxxxxxxxxxxxxx </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+<div class="photo-text-container">
+<div>
+  <a href="Image-page-05.html"> <img class="thumbnail" src="Thumbnails-1/surfers-1.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Surfer Cosy Corner Byron Bay.</strong></p>
+            <p class="photo-info">Most easterly point australian mainland </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+<div class="photo-text-container">
+<div>
+   <a href="Image-page-06.html"><img class="thumbnail" src="Thumbnails-1/boys-and-dogs.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Boys and Dogs</strong></p>
+            <p class="photo-info">Suffolk Park Beach Byron Bay </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+<div class="photo-text-container">
+<div>
+   <a href="Image-page-07.html"><img class="thumbnail" src="Thumbnails-1/sienna-bw-beach.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Girl at the beach.</strong></p>
+            <p class="no-photo-info">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+
+<div class="photo-text-container">
+<div>
+   <a href="Image-page-08.html"><img class="thumbnail" src="Thumbnails-1/wasp-glass.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Wasp on glass table</strong></p>
+            <p class="no-photo-info">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+<div class="photo-text-container">
+<div>
+   <a href="Image-page-09.html"><img class="thumbnail" src="Thumbnails-1/noosa-sky-bw.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Noosa Sky</strong></p>
+            <p class="no-photo-info">xxxxxxxxxxxxxxxxxxxxxx </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+<div class="photo-text-container">
+<div>
+   <a href="Image-page-010.html"><img class="thumbnail" src="Thumbnails-1/city-life-1.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Urban Existence</strong></p>
+            <p class="photo-info">City Life </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+
+<div class="photo-text-container">
+<div>
+   <a href="Image-page-011.html"><img class="thumbnail" src="Thumbnails-1/doberman-1.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Doberman</strong></p>
+            <p class="photo-info">Collection Dogs </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+
+<div class="photo-text-container">
+<div>
+   <a href="Image-page-012.html"><img class="thumbnail" src="Thumbnails-1/fish-skeleton.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Fish Skeleton</strong></p>
+            <p class="photo-info">50 Mile Beach, noosa </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+
+<div class="photo-text-container">
+<div>
+   <a href="Image-page-013.html"><img class="thumbnail" src="Thumbnails-1/surfboaeds.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Surfschool Byron Bay</strong></p>
+            <p class="photo-info">Bilongil Beach </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+<div class="photo-text-container">
+<div>
+   <a href="Image-page-014.html"><img class="thumbnail" src="Thumbnails-1/dune-flowers-1.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Dune Flowers</strong></p>
+            <p class="photo-info">50 Mile Beach, Noosa </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+<div class="photo-text-container">
+<div>
+   <a href="Image-page-015.html"><img class="thumbnail" src="Thumbnails-1/pelican-1.jpg"></div></a>
+<div class="logo-photoinfo-container">
+<div 
+    class="logo-container">
+  <img class="logo" src="channel-pics/surfgarden.jpg">
+</div>
+<div class="text-container">
+            <p class="photo-name"><strong>Stoic Pelican</strong></p>
+            <p class="no-photo-info">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx </p>
+            <p class="photo-copyright">&copy Jesse Raviez</p>
+</div>
+</div>
+</div>
+
+
+
+</div>
+
+  
+
+
+
+ 
+</body>
+
+
+</html>
+
+
+
+
+
